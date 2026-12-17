@@ -102,5 +102,8 @@
     scroll-behavior: smooth;
     max-width: 100%;
     }
-}
 
+    .vault-panel {
+        width: 100vw;
+    }
+}

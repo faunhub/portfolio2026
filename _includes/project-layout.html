@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/styles/mobile.css">
   <link rel="stylesheet" href="/styles/tablet.css">
   <script defer src="/scripts/footer.js"></script>
+  <script defer src="/scripts/project-images.js"></script>
 </head>
 <body>
   <main>
@@ -34,15 +35,15 @@
     </nav>
       
       <div class="description-container">
-        <h2 class="heading-3">{{ title }}</h2>
+        <h2 class="heading-3 stagger-in" style="--order: 1">{{ title }}</h2>
         <div class="project-meta">
-          <div class="tags">
+          <div class="tags stagger-in" style="--order: 2">
             <p class="body black-box"> {{ year }}</p>
             <p class="body outline-box"> {{ status }}</p>
           </div>
-          <p class="body"> {{ type }}</p>
-          <p class="body"> {{ role }}</p>
-          <p class="project-intro body">{{ introduction }}</p>
+          <p class="body stagger-in" style="--order: 3"> {{ type }}</p>
+          <p class="body stagger-in" style="--order: 4"> {{ role }}</p>
+          <p class="project-intro body stagger-in" style="--order: 5">{{ introduction }}</p>
         </div>
       </div>
     </aside>

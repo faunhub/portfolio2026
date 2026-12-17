@@ -6,10 +6,14 @@
 // Used on:
 //   works page  - every .works-card .image-wrapper (waits for .thumbnail-default)
 //   index page  - .info-container .image-wrapper (waits for .description-pic)
+//   vault page  - .folder-button (waits for .folder-icon), 300ms after load
+//
+// delay: ms to wait (counted from page load) before that image may start.
 
 const TARGETS = [
   { wrapper: '.works-card .image-wrapper', img: '.thumbnail-default' },
   { wrapper: '.info-container .image-wrapper', img: '.description-pic' },
+  { wrapper: '.vault-text .folder-button', img: '.folder-icon', delay: 300 },
 ];
 
 const COVER_COLOR = '#F5F5F5'; // page background (html in styles/main.css)
@@ -20,6 +24,7 @@ const HANDOFF = 0.5;           // start the next image once this share of the cu
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -116,12 +121,16 @@ async function run() {
   const queue = [];
   for (const target of TARGETS) {
     document.querySelectorAll(target.wrapper).forEach((wrapper) => {
-      queue.push({ img: wrapper.querySelector(target.img), play: cover(wrapper) });
+      queue.push({
+        img: wrapper.querySelector(target.img),
+        delay: wait(target.delay || 0), // starts counting now, at load
+        play: cover(wrapper),
+      });
     });
   }
 
-  for (const { img, play } of queue) {
-    await imageReady(img);
+  for (const { img, delay, play } of queue) {
+    await Promise.all([imageReady(img), delay]);
     await play(); // resolves at the handoff point, not at the end
   }
 }
