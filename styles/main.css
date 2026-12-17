@@ -16,7 +16,7 @@ header {
     font-size: 2.8rem;
     letter-spacing: -0.03em;
     margin-bottom: 1.6rem;
-    font-weight: 300;
+    font-weight: 350;
 }
 
 
@@ -47,7 +47,7 @@ iframe {
     font-size: 5.2rem;
     letter-spacing: -0.06em;
     font-weight: 500;
-    line-height: 130%;
+    line-height: 100%;
 }
 
 .heading-2 {
@@ -69,7 +69,8 @@ iframe {
     font-family: "Geist Mono", sans-serif;
     font-size: 1.6rem;
     letter-spacing: -0.06em;
-    font-weight: 450;
+    font-weight: 350;
+    line-height: 140%;
 }
 
 .body {
@@ -84,7 +85,7 @@ iframe {
 
 .body-2 {
     font-family: "Geist Mono", monospace;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: 350;
     letter-spacing: -0.04em;
     color: #6c6c6c;
@@ -99,6 +100,10 @@ h1 {
 }
 
 h3 {
+    margin: 0;
+}
+
+h4 {
     margin: 0;
 }
 
@@ -120,6 +125,7 @@ h3 {
 .sub-title-spacing {
     padding: 24px 0;
 }
+
 
 /*----------------------------REUSE------------------------------------------*/
 
@@ -491,30 +497,131 @@ cursor: url('/assets/cursors/highlighter.png'), pointer;
 }
 
 .main-vault {
+    flex: 1;
+    display: flex;
+    align-items: center;      
+    justify-content: center;
+}
+
+.vault-text {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 1.2rem;
     padding-bottom: 4rem;
+    align-items: center;
+    max-width: 20rem;
+    text-align: center;
 }
 
-.main-vault .pop-link {
+.folder-label {
     opacity: 0;
-    animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  /* Multiplies index order to stagger start times */
-    animation-delay: calc(var(--order) * 120ms);
-}
-.pop-link {
-    padding: 1.6rem 2.8rem;
-    background-color: #e7e7e7;
-    border-radius: 100px;
-    width: fit-content;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(8px) ;
+    pointer-events: none;
 }
 
-.pop-link:hover {
-    cursor: url('/assets/cursors/highlighter.png'), pointer;
-    background-color: #FAF104;
+.vault-text:hover {
+    cursor: pointer;
 }
 
+.vault-text:hover .folder-label{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* folder is a button (keyboard accessible) styled to look like just the icon;
+   also holds the pixel-dissolve cover from scripts/dissolve.js */
+.vault-text .folder-button {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: inherit;
+}
+
+.vault-text .folder-icon {
+    display: block;
+    width: 10rem;
+}
+/* next part is for the overlay */
+.vault-panel {
+    position: fixed;
+    inset: 0 0 0 auto;                 /* top/right/bottom 0, left auto */
+    height: 100vh;
+    width: 70vw;
+    z-index: 100;
+    background: #000000;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 40%;
+    align-items: start;
+    container-type: inline-size;       /* children respond to the panel's width */
+
+    /* closed: parked off-screen to the right; scripts/vault.js adds .is-open */
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.5s;
+}
+
+.vault-panel.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vault-panel,
+    .vault-panel.is-open {
+        transition: none;
+    }
+}
+
+.vault-list li a {
+    color: #f5f5f5;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+
+.vault-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.vault-close {
+    position: fixed;
+    top: 1rem;
+    right: 1.2rem;
+    z-index: 101;
+    width: 4.4rem;   /* 44 × 44px frame (root font-size is 10px) */
+    height: 4.4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(245, 245, 245, 0.3);
+    background: transparent;
+    color: #f5f5f5;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.vault-close:hover,
+.vault-close:focus-visible {
+    background-color: rgba(245, 245, 245, 0.12);
+}
+.vault-index  { position: sticky; top: 0; padding: clamp(1.5rem, 4cqi, 4rem) clamp(1rem, 3cqi, 2rem); }
+.vault-images { display: flex; flex-direction: column; }
+.vault-images img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 /*------------------------------projects-template--------------------------------*/
 
 .project-container {
@@ -556,6 +663,30 @@ cursor: url('/assets/cursors/highlighter.png'), pointer;
 .project-rightbar .project-content img {
     width: 100%;
     height: auto;
+}
+
+/* left bar text staggers in on load (order set by --order in project-layout.html) */
+.project-leftbar .stagger-in {
+    opacity: 0;
+    animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: calc(var(--order) * 120ms);
+}
+
+/* content images fade in as they load / scroll into view (scripts/project-images.js) */
+.project-content img.fade-in {
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.project-content img.fade-in.is-visible {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-leftbar .stagger-in {
+        animation: none;
+        opacity: 1;
+    }
 }
 
 .project-content {

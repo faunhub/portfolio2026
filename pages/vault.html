@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/styles/mobile.css">
     <link rel="stylesheet" href="/styles/tablet.css">
     <script defer src="/scripts/footer.js"></script>
+    <script defer src="/scripts/dissolve.js"></script>
 
 </head>
 <body>
@@ -31,16 +32,43 @@
             </ul>
         </nav>
         <div class="main-vault">
-            <a href="/projects/typo-poster" class="body pop-link " style="--order: 1">
-            ✏️ new entry: Typographic Poster
-            </a>
-            <a href="" class="body pop-link" style="--order: 2">
-                ✏️ David Carson
-            </a>
-            <a href="" class="body pop-link" style="--order: 3">
-                ✏️ Poetry Book: Blue Hands
-            </a>
+            <div class="vault-text">
+                <button class="folder-button" type="button" aria-controls="vault-panel" aria-expanded="false" aria-label="Open the vault">
+                    <img class="folder-icon" src="/assets/icons/macos-folder-blue-dithered.svg" alt="">
+                </button>
+                <p class="folder-label body-2">wip, personal projects, and other knick-knacks</p>
+            </div>
         </div>
+        <aside class="vault-panel" id="vault-panel" aria-hidden="true" inert>
+            <button class="vault-close" id="vault-close" type="button" aria-label="Close">×</button>
+            
+            <div class="vault-index">
+                <div class="vault-list">
+                    <ul class="vault-list body">
+                        <li>
+                            <a href="#item-1"><span class="name">Nothing I Ever Wanted Had Bring Me Joy Poster</span><span class="meta">( 1 )</span></a>
+                        </li>
+                        <li>
+                            <a href="#item-2"><span class="name">my instant cam</span><span class="meta">( 2 )</span></a>
+                        </li>
+                        <li>
+                            <a href="#item-3"><span class="name">david carson redesign</span><span class="meta">( 3 )</span></a>
+                        </li>
+                        <li>
+                            <a href="#item-4"><span class="name">bangkok trip</span><span class="meta">( 3 )</span></a>
+                        </li>
+                    </ul>
+                </div>
+
+                 <div class="vault-images">
+                    <img id="item-1" src="/assets/images/typo-poster/Poster.jpg" alt="">
+                    <img id="item-2" src="/assets/images/typo-poster/Poster.jpg" alt="">
+                    <img id="item-3" src="/assets/images/typo-poster/Poster.jpg" alt="">
+                </div>
+            </div>
+
+           
+        </aside>
     </main>
     <footer>
         <div class="contact">
