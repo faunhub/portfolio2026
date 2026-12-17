@@ -400,28 +400,17 @@ img {
     flex-shrink: 0;
     width: 36rem;
     scroll-snap-align: start;
-    opacity: 0;
-    animation: slideInLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; /* ease-out-quint */
-  /* Multiplies index order to stagger start times */
-    animation-delay: calc(var(--order) * 150ms);
 }
 
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .works-container .works-card {
-        animation: none;
-        opacity: 1;
-    }
+/* pixel-dissolve cover, added and removed by scripts/works-dissolve.js */
+.works-card .dissolve-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3; /* above both thumbnails */
+    pointer-events: none;
+    image-rendering: pixelated;
 }
 
 .works-container .works-card:hover {
