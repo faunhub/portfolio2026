@@ -16,7 +16,7 @@ const TARGETS = [
   { wrapper: '.vault-text .folder-button', img: '.folder-icon', delay: 300 },
 ];
 
-const COVER_COLOR = '#F5F5F5'; // page background (html in styles/main.css)
+const COVER_COLOR = '#FFFFFF'; // page background (html in styles/main.css)
 const BLOCK = 4;               // block size in CSS px
 const DURATION = 600;          // ms per image
 const HANDOFF = 0.5;           // start the next image once this share of the current one is revealed
