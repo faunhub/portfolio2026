@@ -8,13 +8,50 @@ html {
     padding: 0; 
     min-height: 100vh; /* Keeps the overall canvas sizing stable */
     color: #242424;
-    
+
+}
+
+/* page transition (scripts/page-transition.js adds .is-leaving before navigating):
+   the nav slides up out of frame while everything else fades out,
+   and on the next page the nav slides back down into place */
+nav {
+    animation: navIn 0.9s cubic-bezier(0.25, 1, 0.5, 1) backwards; /* slow, soft landing */
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); /* smooth ease-in-out going out */
+}
+
+@keyframes navIn {
+  from { transform: translateY(-200%); }
+  to   { transform: translateY(0); }
+}
+
+body.is-leaving {
+    pointer-events: none;
+}
+
+body.is-leaving nav {
+    animation: none;
+    transform: translateY(-200%);
+}
+
+/* everything except the nav fades out (works for both page layouts);
+   the transition is only set while leaving so it doesn't override
+   these elements' own transitions the rest of the time */
+body.is-leaving main > :not(nav):not(.project-container),
+body.is-leaving .project-container > :not(.project-leftbar),
+body.is-leaving .project-leftbar > :not(nav),
+body.is-leaving footer {
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav { animation: none; }
 }
 
 header {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 2.8rem;
-    margin-bottom: 1.6rem;
+    margin-bottom: 4rem; /* ~40px gap above the nav list */
     font-weight: 400;
 }
 
@@ -81,7 +118,7 @@ iframe {
     font-size: 1.4rem;
     font-weight: 350;
     letter-spacing: 0;
-    line-height: 130%;
+    line-height: 160%;
     color: #000000;
 }
 
@@ -192,6 +229,25 @@ nav .nav-tab.active::before {
     transform: scaleX(1);
 }
 
+/* "→" slides open at the start of a tab on hover
+   (on the link, since the tab's own ::before is the yellow highlight) */
+nav .nav-tab a::before {
+    content: "→";
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    vertical-align: bottom;
+    white-space: nowrap;
+    transition: max-width 0.3s ease, opacity 0.3s ease, margin-right 0.3s ease;
+}
+
+nav .nav-tab:hover a::before {
+    max-width: 1.2em;
+    margin-right: 0.3em;
+    opacity: 1;
+}
+
 .bolden {
     font-weight: 700;
 }
@@ -247,29 +303,215 @@ img {
 
 
 /*----------------------------CONTACT----------------------------------------*/
+/* laid out like an old-school paper receipt / ledger slip */
 .contact-container {
     display: flex;
     flex-direction: column;
-    gap: 24px;
     /* sit in the lower right corner of the page */
     margin-top: auto;
     align-self: flex-end;
 }
 
-.contact-container .contact-row {
+.receipt {
+    --ink: #1c1a17;
+    --paper: #f1e7c8;
+    width: 52rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 2.8rem 2.4rem 1.2rem;
+    background-color: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 12px 32px rgba(0, 0, 0, 0.08);
+    rotate: -0.6deg;
+    transition: rotate 0.2s ease-in-out;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* tilts on hover, like the photo on the homepage */
+.receipt:hover {
+    rotate: -5deg;
+    cursor: url('/assets/cursors/highlighter.png'), pointer;
+}
+
+.receipt .receipt-serif {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+}
+
+/* title block */
+.receipt-head {
+    text-align: center;
+    padding-bottom: 1.6rem;
+}
+
+.receipt-kicker,
+.receipt-colhead-label,
+.receipt-address {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.receipt-kicker {
+    padding-bottom: 1rem;
+}
+
+.receipt .display {
+    font-weight: 800;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    font-size: 4.4rem;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 0;
+    padding: 1.2rem 0;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.receipt-tagline {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    margin: 1rem 0 0;
+}
+
+/* address, date and fill-in lines */
+.receipt-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 1.2rem;
+    row-gap: 1.4rem;
+    padding-bottom: 1.6rem;
+}
+
+.receipt-address {
+    grid-row: 1;
+}
+
+.receipt-fill {
     display: flex;
-    gap: 2.4rem;
-    border-bottom: 2.5px dashed #cdcdcd;
-    width: 50vw;
-    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.receipt-meta .receipt-fill:not(.receipt-date) {
+    grid-column: 1 / -1;
+}
+
+.receipt-date {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+}
+
+.receipt-blank {
+    flex: 1;
+    border-bottom: 1px solid var(--ink);
+    min-width: 2rem;
+}
+
+.receipt-blank.short {
+    flex: 0 0 4rem;
+    display: inline-block;
+    margin: 0 0.4rem;
+}
+
+/* column header above the ledger */
+.receipt-colhead {
+    display: grid;
+    grid-template-columns: 1fr 13rem;
+    align-items: end;
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 0.6rem;
+}
+
+.receipt-colhead p {
+    margin: 0;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: baseline;
+}
+
+.receipt-colhead-label {
+    justify-content: center;
+    text-align: center;
+    border-left: 1.5px solid var(--ink);
+    font-size: 1.1rem;
+}
+
+.receipt-clerk {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    border-bottom: 1px solid var(--ink);
+    padding: 0 0.8rem;
+    margin-left: 0.4rem;
+}
+
+/* ruled ledger rows: number | item | double rule | label */
+.receipt-table .contact-row,
+.receipt-table .receipt-row-blank {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr) 13rem;
+    align-items: stretch;
+    min-height: 4.4rem;
+    border-bottom: 1px solid var(--ink);
     opacity: 0;
     animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  /* Multiplies index order to stagger start times */
+    /* Multiplies index order to stagger start times */
     animation-delay: calc(var(--order) * 120ms);
 }
 
-.contact-row h3 {
-    padding: 1.6rem 0rem;
+.receipt-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    border-right: 1.5px solid var(--ink);
+}
+
+.receipt-table .contact-row h3 {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 1.2rem 1.2rem;
+    font-size: 1.6rem;
+    letter-spacing: 0;
+    min-width: 0;
+}
+
+.receipt-table .contact-row .content a {
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* the label column gets the receipt's double rule */
+.receipt-table .contact-row h3:last-child,
+.receipt-row-blank span:last-child {
+    border-left: 4px double var(--ink);
+}
+
+.receipt-table .contact-row .color-secondary {
+    color: var(--ink);
+    opacity: 0.55;
+    justify-content: center;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
 }
 
 /*----hovering shit-----*/
@@ -282,6 +524,7 @@ img {
 .contact-list .contact-row:hover {
     animation: none;
     opacity: 1;
+    background-color: #FAF104;
     cursor: url('/assets/cursors/highlighter.png'), pointer;
 }
 
@@ -418,6 +661,14 @@ img {
     flex-shrink: 0;
     width: 36rem;
     scroll-snap-align: start;
+}
+
+/* until scripts/dissolve.js has covered them, keep these images hidden so they
+   don't flash on first paint (.dissolve-pending is set by an inline script in <head>) */
+.dissolve-pending .works-card img,
+.dissolve-pending .info-container .description-pic,
+.dissolve-pending .vault-text .folder-icon {
+    visibility: hidden;
 }
 
 /* pixel-dissolve cover, added and removed by scripts/dissolve.js */
@@ -671,6 +922,19 @@ cursor: url('/assets/cursors/highlighter.png'), pointer;
 .project-rightbar .project-content img {
     width: 100%;
     height: auto;
+}
+
+/* ← back to the works page, above the project title */
+.project-leftbar .back-link {
+    width: fit-content;
+    margin-bottom: -4.4rem; /* ~12px above the title (cancels the bar's 36px gap + the h2's top margin) */
+    cursor: url('/assets/cursors/highlighter.png') 4 4, pointer;
+    transition: translate 0.3s ease;
+}
+
+/* uses translate, not transform: the stagger-in animation holds transform */
+.project-leftbar .back-link:hover {
+    translate: -0.4rem 0; /* nudges left on hover */
 }
 
 /* left bar text staggers in on load (order set by --order in project-layout.html) */
