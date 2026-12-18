@@ -46,6 +46,10 @@
     }
 
     /*-----works-----*/
+    .works-container {
+        padding-left: 2.4rem; /* no 30% offset on phones: cards are full width */
+    }
+
     .works-container .works-card {
         width: 100%;
     }
@@ -55,7 +59,10 @@
     }
 
     /*------contact----*/
-    
+    .contact-container {
+        align-self: stretch; /* full width at the bottom on phones */
+    }
+
     .contact-list .contact-row {
         width: 100%;
     }

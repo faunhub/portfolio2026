@@ -251,6 +251,9 @@ img {
     display: flex;
     flex-direction: column;
     gap: 24px;
+    /* sit in the lower right corner of the page */
+    margin-top: auto;
+    align-self: flex-end;
 }
 
 .contact-container .contact-row {
@@ -400,6 +403,8 @@ img {
     overflow-x: auto;
     box-sizing: border-box;
     padding: 3.2rem 2.4rem;
+    /* first card starts ~30% across the screen (minus main's 2.4rem side padding) */
+    padding-left: calc(30vw - 2.4rem);
     gap: 1.2rem;
     /* 1. Enable CSS Scroll Snapping */
     scroll-snap-type: none;
