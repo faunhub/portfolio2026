@@ -602,6 +602,18 @@ img {
     position: relative;
 }
 
+/* draggable photo (scripts/draggable.js) */
+.info-container .image-wrapper.is-dragging {
+    z-index: 10;
+    user-select: none;
+}
+
+.info-container .image-wrapper.is-dragging .description-pic,
+.info-container .image-wrapper.is-dragging .description-pic:hover {
+    cursor: grabbing;
+    box-shadow: 0 12px 24px 0 rgba(0, 0, 0, 0.25), 0 6px 24px 0 rgba(0, 0, 0, 0.08);
+}
+
 /* no shadow around the blank cover while the photo dissolves in */
 .info-container .image-wrapper.is-dissolving .description-pic {
     box-shadow: none;
