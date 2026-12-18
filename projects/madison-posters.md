@@ -8,6 +8,7 @@ type: graphic design
 role: designer
 introduction: "Main Contribution: typographic design, photographic treatment and layout design for promotional poster of the event. Materials are used online and printed for event promotional purpose. Following guidelines received from client as well as maintaining brand consistency for apparel kit."
 
+og_image: /assets/og/madison-posters.jpg
 ---
 
 <img decoding="async" width="1440" height="960" src="/assets/images/madison-posters/Thumbnail.webp" alt="Landing page preview">
