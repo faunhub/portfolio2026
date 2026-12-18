@@ -9,7 +9,7 @@ role: ui designer
 introduction: "This is a collection of landing pages that I designed during my internship for Vietcetera."
 ---
 
-<img src="/assets/images/landing-pages/landingpagethumbnail.png" alt="Landing page preview">
+<img decoding="async" width="1024" height="683" src="/assets/images/landing-pages/landingpagethumbnail.webp" alt="Landing page preview">
 
 <h3 class="heading-3 sub-title-spacing">Event Credentials</h3>
 <p class="spaced-in">The Event Credential page highlights Vietcetera’s events platform, which produces engaging experiences that connect brands, communities, and cultures through discussions and vibrant festivals. It serves as a hub for event credentials and information about Vietcetera’s live events and experiential programming.
@@ -18,7 +18,7 @@ introduction: "This is a collection of landing pages that I designed during my i
 <br>Main contribution: Main Designer for layout, animations research and reference, directing of animations application on website.
 <br>
 </p>
-<img style="border-radius:10px; margin: 16px 0" src="/assets/images/landing-pages/ScreenRecording2026-08-11at17.00.30-ezgif.com-video-to-webp-converter.webp" alt="Landing page preview">
+<img loading="lazy" decoding="async" width="800" height="467" style="border-radius:10px; margin: 16px 0" src="/assets/images/landing-pages/ScreenRecording2026-08-11at17.00.30-ezgif.com-video-to-webp-converter.webp" alt="Landing page preview">
 
 
 [ ↳ Go To Website](https://vietcetera.com/en/event/credential)
