@@ -18,7 +18,15 @@
     <link rel="stylesheet" href="/styles/mobile.css">
     <link rel="stylesheet" href="/styles/tablet.css">
     <script defer src="/scripts/footer.js"></script>
+    <script defer src="/scripts/page-transition.js"></script>
     <script defer src="/scripts/dissolve.js"></script>
+    <script>
+      // hide dissolve images until scripts/dissolve.js covers them (avoids a flash on first paint)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('dissolve-pending');
+        setTimeout(() => document.documentElement.classList.remove('dissolve-pending'), 3000); // safety net
+      }
+    </script>
 
 </head>
 <body>

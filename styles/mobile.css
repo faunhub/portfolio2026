@@ -63,14 +63,29 @@
         align-self: stretch; /* full width at the bottom on phones */
     }
 
-    .contact-list .contact-row {
+    .receipt {
         width: 100%;
+        rotate: 0deg;
+        padding: 2rem 1.4rem 1rem;
     }
 
-    .contact-row .content {
-        width: 65%;
-        overflow: hidden;
-        text-overflow: ellipsis;
+    .receipt .display {
+        font-size: 3.4rem;
+    }
+
+    .receipt-colhead,
+    .receipt-table .contact-row,
+    .receipt-table .receipt-row-blank {
+        grid-template-columns: 2.4rem minmax(0, 1fr) 8.4rem;
+    }
+
+    .receipt-colhead {
+        grid-template-columns: 1fr 8.4rem;
+    }
+
+    .receipt-table .contact-row h3 {
+        font-size: 1.4rem;
+        padding: 1rem 0.8rem;
     }
     /*-----template-------*/
 
@@ -89,6 +104,10 @@
 
     .project-leftbar .description-container {
         gap: 0;
+    }
+
+    .project-leftbar .back-link {
+        margin-bottom: 0; /* no gap to cancel on phones */
     }
 
     .project-container .project-rightbar {

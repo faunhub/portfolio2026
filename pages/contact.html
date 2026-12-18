@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/styles/mobile.css">
     <link rel="stylesheet" href="/styles/tablet.css">
     <script defer src="/scripts/footer.js"></script>
+    <script defer src="/scripts/page-transition.js"></script>
 </head>
 <body>
     <main>
@@ -29,25 +30,45 @@
                 <li class="nav-tab"><a href="/pages/contact/">[contact]</a></li>
             </ul>
         </nav>
-        <section class="contact-container">
-            <div class="title">
+        <section class="contact-container receipt" aria-label="contact">
+            <div class="receipt-head">
+                <p class="receipt-kicker">dependable design service</p>
                 <h1 class="display">let's work together!</h1>
+                <p class="receipt-tagline">&ldquo;for finer interfaces&rdquo;</p>
             </div>
-            <div class="contact-list">
+
+            <div class="receipt-meta" aria-hidden="true">
+                <p class="receipt-address">ho chi minh city,<br>vietnam</p>
+                <p class="receipt-fill receipt-date"><span class="receipt-blank"></span>2026</p>
+                <p class="receipt-fill"><span class="receipt-serif">M</span><span class="receipt-blank"></span></p>
+                <p class="receipt-fill"><span class="receipt-serif">No.</span><span class="receipt-blank"></span></p>
+            </div>
+
+            <div class="receipt-colhead" aria-hidden="true">
+                <p class="receipt-serif">Reg. No.<span class="receipt-blank short"></span>Clerk<span class="receipt-clerk">phuong</span></p>
+                <p class="receipt-colhead-label">contact<br>forwarded</p>
+            </div>
+
+            <div class="contact-list receipt-table">
                 <div class="contact-row" style="--order: 1">
+                    <span class="receipt-no">1</span>
                     <h3 class="heading-3 content"><a href="mailto:phuongdhuynh20@gmail.com">phuongdhuynh20@gmail.com</a></h3>
                     <h3 class="heading-3 color-secondary">email</h3>
                 </div>
                 <div class="contact-row" style="--order: 2">
+                    <span class="receipt-no">2</span>
                     <h3 class="heading-3 content"><a href="http:///www.linkedin.com/in/phuongdhuynh/" target="_blank" rel="noopener noreferrer">www.linkedin.com/in/phuongdhuynh/</a></h3>
                     <h3 class="heading-3 color-secondary">linkedin</h3>
                 </div>
                 <div class="contact-row" style="--order: 3">
-                    <h3 class="heading-3 content"> <a href="/assets/HuynhDiemPhuong-CV.pdf" download="HuynhDiemPhuong-CV">download here</a></h3>
+                    <span class="receipt-no">3</span>
+                    <h3 class="heading-3 content"><a href="/assets/HuynhDiemPhuong-CV.pdf" download="HuynhDiemPhuong-CV">download here</a></h3>
                     <h3 class="heading-3 color-secondary">my resume</h3>
                 </div>
+                <div class="receipt-row-blank" style="--order: 4" aria-hidden="true"><span class="receipt-no">4</span><span></span><span></span></div>
+                <div class="receipt-row-blank" style="--order: 5" aria-hidden="true"><span class="receipt-no">5</span><span></span><span></span></div>
+                <div class="receipt-row-blank" style="--order: 6" aria-hidden="true"><span class="receipt-no">6</span><span></span><span></span></div>
             </div>
-            
         </section>
     </main>
     <footer>

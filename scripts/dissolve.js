@@ -6,18 +6,20 @@
 // Used on:
 //   works page  - every .works-card .image-wrapper (waits for .thumbnail-default)
 //   index page  - .info-container .image-wrapper (waits for .description-pic)
-//   vault page  - .folder-button (waits for .folder-icon), 300ms after load
+//   vault page  - .folder-button (waits for .folder-icon)
 //
-// delay: ms to wait (counted from page load) before that image may start.
+// Nothing starts before START_DELAY (counted from page load); a target can
+// override it with its own delay.
 
 const TARGETS = [
   { wrapper: '.works-card .image-wrapper', img: '.thumbnail-default' },
   { wrapper: '.info-container .image-wrapper', img: '.description-pic' },
-  { wrapper: '.vault-text .folder-button', img: '.folder-icon', delay: 300 },
+  { wrapper: '.vault-text .folder-button', img: '.folder-icon' },
 ];
 
 const COVER_COLOR = '#F5F5F2'; // page background (html in styles/main.css)
 const BLOCK = 4;               // block size in CSS px
+const START_DELAY = 500;       // ms after load before the first image starts
 const DURATION = 600;          // ms per image
 const HANDOFF = 0.5;           // start the next image once this share of the current one is revealed
 
@@ -123,11 +125,15 @@ async function run() {
     document.querySelectorAll(target.wrapper).forEach((wrapper) => {
       queue.push({
         img: wrapper.querySelector(target.img),
-        delay: wait(target.delay || 0), // starts counting now, at load
+        delay: wait(target.delay ?? START_DELAY), // starts counting now, at load
         play: cover(wrapper),
       });
     });
   }
+
+  // Covers are on: the images can be shown (the inline script in the page's
+  // <head> hid them so they wouldn't flash before this ran).
+  document.documentElement.classList.remove('dissolve-pending');
 
   for (const { img, delay, play } of queue) {
     await Promise.all([imageReady(img), delay]);
@@ -136,3 +142,4 @@ async function run() {
 }
 
 if (!reduceMotion) run();
+else document.documentElement.classList.remove('dissolve-pending');
