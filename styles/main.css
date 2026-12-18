@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
+/* site font: Helvetica Neue (installed on Apple devices), with close fallbacks elsewhere */
 
 /*----------------------------UNIVERSAL CSS----------------------------------*/
 html {
     font-size: 62.5%; /* Reduces root from 16px to 10px */
-    background-color: #F5F5F5;
+    background-color: #FFFFFF;
     margin: 0;
     padding: 0; 
     min-height: 100vh; /* Keeps the overall canvas sizing stable */
@@ -12,11 +12,14 @@ html {
 }
 
 header {
-    font-family: "Geist", sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 2.8rem;
-    letter-spacing: -0.03em;
     margin-bottom: 1.6rem;
-    font-weight: 350;
+    font-weight: 400;
+}
+
+header .header-muted {
+    color: #C6C6C6;
 }
 
 
@@ -43,52 +46,52 @@ iframe {
 }
 
 .display {
-    font-family: "Geist", sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 5.2rem;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.04em;
     font-weight: 500;
     line-height: 100%;
 }
 
 .heading-2 {
-    font-family: "Geist", sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 3.6rem;
-    letter-spacing: -0.06em;
+    letter-spacing: 0;
     font-weight: 250;
     margin: 0;
 }
 
 .heading-3 {
-    font-family: "Geist", sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 2.4rem;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.04em;
     font-weight: 400;
 }
 
 .heading-4 {
-    font-family: "Geist Mono", sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 1.6rem;
-    letter-spacing: -0.06em;
+    letter-spacing: 0;
     font-weight: 350;
     line-height: 140%;
 }
 
 .body {
-    font-family: "Geist Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 1.4rem;
     font-weight: 350;
-    letter-spacing: -0.04em;
+    letter-spacing: 0;
     line-height: 130%;
-    color: #6c6c6c;
+    color: #000000;
 }
 
 
 .body-2 {
-    font-family: "Geist Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 1.2rem;
     font-weight: 350;
     letter-spacing: -0.04em;
-    color: #6c6c6c;
+    color: #C6C6C6;
 }
 
 .color-secondary {
@@ -141,10 +144,10 @@ main {
 nav .nav-bar {
     padding: 0;
     margin: 0;
-    font-family: "Geist Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 1.4rem;
     font-weight: 350;
-    letter-spacing: -0.04em;
+    letter-spacing: 0;
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
