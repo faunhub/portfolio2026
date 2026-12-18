@@ -3,7 +3,7 @@
 /*----------------------------UNIVERSAL CSS----------------------------------*/
 html {
     font-size: 62.5%; /* Reduces root from 16px to 10px */
-    background-color: #FFFFFF;
+    background-color: #F5F5F2;
     margin: 0;
     padding: 0; 
     min-height: 100vh; /* Keeps the overall canvas sizing stable */
