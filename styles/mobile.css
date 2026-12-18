@@ -56,6 +56,12 @@
         align-self: stretch; /* full width at the bottom on phones */
     }
 
+    /* at least 40px between the nav and the receipt; the receipt's margin-top: auto
+       still pushes it to the bottom when there's room to spare */
+    main:has(> .contact-container) {
+        gap: 4rem;
+    }
+
     .receipt {
         width: 100%;
         rotate: 0deg;
