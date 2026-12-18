@@ -9,9 +9,9 @@ role: ui designer
 introduction: "Shortform Scroll is a design project completed during my internship at Vietcetera. The feature introduces a short-form scrolling experience on the Vietcetera app, similar to TikTok and YouTube Shorts, designed to boost engagement with existing content and deliver a new way for users to explore the platform."
 ---
 
-<img src="/assets/images/for-you-scroll/ScrollThumbnail.webp" alt="scroll feature thumbnail">
-<img src="/assets/images/for-you-scroll/Overview-1.svg" alt="scroll feature case study">
-<img src="/assets/images/for-you-scroll/Overview-2.svg" alt="scroll feature case study">
+<img decoding="async" width="1800" height="1201" src="/assets/images/for-you-scroll/ScrollThumbnail.webp" alt="scroll feature thumbnail">
+<img loading="lazy" decoding="async" width="1800" height="2861" src="/assets/images/for-you-scroll/Overview-1.webp" alt="scroll feature case study">
+<img loading="lazy" decoding="async" width="1800" height="3271" src="/assets/images/for-you-scroll/Overview-2.webp" alt="scroll feature case study">
 
 
 

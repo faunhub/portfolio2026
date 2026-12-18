@@ -597,7 +597,7 @@ main:has(> .contact-container) > nav {
     left: 1.6rem;
     width: 3.2rem;
     height: 9.8rem;
-    background: url('/assets/images/decor/paper-clip.png') no-repeat center / contain;
+    background: url('/assets/images/decor/paper-clip.webp') no-repeat center / contain;
     rotate: -4deg;
     pointer-events: none;
 }
@@ -765,16 +765,16 @@ main:has(> .contact-container) > nav {
 .works-card .image-wrapper {
     position: relative;
     rotate: var(--tilt, 0deg); /* random per card, set by scripts/works-tilt.js */
-    /* polaroid frame (assets/images/frame.png, 2193 × 2678) */
+    /* polaroid frame (assets/images/frame.webp; artwork drawn at 2193 × 2678) */
     aspect-ratio: 2193 / 2678;
-    background: url('/assets/images/frame.png') no-repeat center / 100% 100%;
+    background: url('/assets/images/frame.webp') no-repeat center / 100% 100%;
     width: calc(100% * 2193 / 2185);
     margin-left: calc(100% * -7 / 2185);
     pointer-events: none;
     user-select: none;
 }
 
-/* the square photo window, placed like the border on profile-pic-1.jpg;
+/* the square photo window, placed like the border on profile-pic-1.webp;
    clips the hover zoom so it stays inside the frame */
 .works-card .polaroid-window {
     position: absolute;

@@ -9,7 +9,7 @@ role: designer
 introduction: "Poster I did for CDA Independence Design Challenge 2026 — TYPE OF FREEDOM."
 ---
 
-<img src="/assets/images/typo-poster/Poster.jpg" alt="scroll feature thumbnail">
-<img src="/assets/images/typo-poster/Explanation.png" alt="scroll feature case study">
+<img decoding="async" width="1800" height="2249" src="/assets/images/typo-poster/Poster.webp" alt="scroll feature thumbnail">
+<img loading="lazy" decoding="async" width="581" height="467" src="/assets/images/typo-poster/Explanation.webp" alt="scroll feature case study">
 
 

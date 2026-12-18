@@ -10,7 +10,7 @@ introduction: "Main Contribution: typographic design, photographic treatment and
 
 ---
 
-<img src="/assets/images/madison-posters/Thumbnail.png" alt="Landing page preview">
+<img decoding="async" width="1440" height="960" src="/assets/images/madison-posters/Thumbnail.webp" alt="Landing page preview">
 
 
 
@@ -21,11 +21,11 @@ introduction: "Main Contribution: typographic design, photographic treatment and
 
 <h3 class="heading-3 sub-title-spacing">running kit</h3>
 
-<img src="/assets/images/madison-posters/Shirt-Mockup.png" alt="shirt mockup">
+<img loading="lazy" decoding="async" width="1800" height="696" src="/assets/images/madison-posters/Shirt-Mockup.webp" alt="shirt mockup">
 <h3 class="heading-3 sub-title-spacing">poster series</h3>
 
-<img style ="margin: 24px 0" src="/assets/images/madison-posters/The-Series.png" alt="YellowStone Races">
-<img style ="margin: 24px 0" src="/assets/images/madison-posters/Promotions.png" alt="YellowStone Races">
+<img loading="lazy" decoding="async" width="1800" height="1703" style ="margin: 24px 0" src="/assets/images/madison-posters/The-Series.webp" alt="YellowStone Races">
+<img loading="lazy" decoding="async" width="1080" height="847" style ="margin: 24px 0" src="/assets/images/madison-posters/Promotions.webp" alt="YellowStone Races">
 
 
 
