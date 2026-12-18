@@ -371,7 +371,6 @@ main:has(> .contact-container) > nav {
     padding-bottom: 1.6rem;
 }
 
-.receipt-kicker,
 .receipt-colhead-label,
 .receipt-address {
     font-weight: 700;
@@ -381,10 +380,6 @@ main:has(> .contact-container) > nav {
     font-size: 1.3rem;
     line-height: 1.25;
     margin: 0;
-}
-
-.receipt-kicker {
-    padding-bottom: 1rem;
 }
 
 .receipt .display {
