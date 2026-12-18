@@ -6,7 +6,7 @@ year: 2025
 status: production
 type: web design / ui design/ web motion
 role: ui designer
-introduction: "This is a collection of landing pages that I designed during my internship for Vietcetera."
+introduction: "This is a collection of landing pages that I designed/ built."
 ---
 
 <img decoding="async" width="1024" height="683" src="/assets/images/landing-pages/landingpagethumbnail.webp" alt="Landing page preview">

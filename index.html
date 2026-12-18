@@ -17,10 +17,16 @@
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/mobile.css">
     <link rel="stylesheet" href="/styles/tablet.css">
+    <!-- Short Stack for the handwritten notes (index + works): only the letters they use, loaded without blocking the page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Short+Stack&display=swap&text=%20%2134abcdefghilmnoprstuvwy" media="print" onload="this.media='all'">
+    <script defer src="/scripts/nav.js"></script>
     <script defer src="/scripts/footer.js"></script>
     <script defer src="/scripts/page-transition.js"></script>
     <script defer src="/scripts/dissolve.js"></script>
     <script defer src="/scripts/draggable.js"></script>
+    <script defer src="/scripts/skill-doodles.js"></script>
     <script>
       // hide dissolve images until scripts/dissolve.js covers them (avoids a flash on first paint)
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -68,27 +74,27 @@
                     </hgroup>
                     <p class="skill-colhead" aria-hidden="true"><span>No.</span><span>service</span></p>
                     <ul class="skill-list">
-                        <li class="skill-row" style="--order: 1">
+                        <li class="skill-row" style="--order: 1" data-doodle="webdesign">
                             <span class="receipt-no">1</span>
                             <p class="body">web design</p>
                         </li>
-                        <li class="skill-row" style="--order: 2">
+                        <li class="skill-row" style="--order: 2" data-doodle="graphicdesign">
                             <span class="receipt-no">2</span>
                             <p class="body">graphic design</p>
                         </li>
-                        <li class="skill-row" style="--order: 3">
+                        <li class="skill-row" style="--order: 3" data-doodle="uidesign">
                             <span class="receipt-no">3</span>
                             <p class="body">ui design</p>
                         </li>
-                        <li class="skill-row" style="--order: 4">
+                        <li class="skill-row" style="--order: 4" data-doodle="uxresearch">
                             <span class="receipt-no">4</span>
                             <p class="body">ux research</p>
                         </li>
-                        <li class="skill-row" style="--order: 5">
+                        <li class="skill-row" style="--order: 5" data-doodle="branding">
                             <span class="receipt-no">5</span>
                             <p class="body">branding</p>
                         </li>
-                        <li class="skill-row" style="--order: 6">
+                        <li class="skill-row" style="--order: 6" data-doodle="motiongraphic">
                             <span class="receipt-no">6</span>
                             <p class="body">motion graphic</p>
                         </li>
@@ -97,10 +103,52 @@
                 </div>
             </div>
             <div class="image-wrapper">
+                <div class="hand-note drag-hint" aria-hidden="true">
+                    <span class="hand-note-text">drag me around!</span>
+                    <svg class="hand-note-arrow" viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 C 3 14, 22 24, 16 40" />
+                        <path d="M9.5 33.5 L16 41 L23 35" />
+                    </svg>
+                </div>
                 <img fetchpriority="high" width="832" height="1016" class="description-pic" src="/assets/images/profile-pic-1.webp" alt="">
             </div>
         </section>
     </main>
+    <!-- hand-drawn icons that pop up at random spots while a "what i do" row is hovered (scripts/skill-doodles.js) -->
+    <div class="doodle-layer" aria-hidden="true">
+        <!-- "scratchy" look for the doodles: a slight wobble (displacement noise) plus
+             horizontal streaks cut out of the strokes (stretched noise as a mask).
+             Three seeds so the lines can "boil" between them while shown -->
+        <svg class="doodle-filters" width="0" height="0" focusable="false">
+            <filter id="scratchy-1" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="wobble" />
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="1" seed="11" result="grain" />
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.6" result="streaks" />
+                <feComposite in="wobbled" in2="streaks" operator="in" />
+            </filter>
+            <filter id="scratchy-2" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="wobble" />
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="1" seed="12" result="grain" />
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.6" result="streaks" />
+                <feComposite in="wobbled" in2="streaks" operator="in" />
+            </filter>
+            <filter id="scratchy-3" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="wobble" />
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="1" seed="13" result="grain" />
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.6" result="streaks" />
+                <feComposite in="wobbled" in2="streaks" operator="in" />
+            </filter>
+        </svg>
+        <img class="doodle" data-doodle="webdesign" src="/assets/icons/webdesign.svg" width="200" height="200" alt="" decoding="async">
+        <img class="doodle" data-doodle="graphicdesign" src="/assets/icons/graphicdesign.svg" width="200" height="200" alt="" decoding="async">
+        <img class="doodle" data-doodle="uidesign" src="/assets/icons/uidesign.svg" width="200" height="200" alt="" decoding="async">
+        <img class="doodle" data-doodle="uxresearch" src="/assets/icons/uxresearch.svg" width="200" height="200" alt="" decoding="async">
+        <img class="doodle" data-doodle="branding" src="/assets/icons/branding.svg" width="200" height="200" alt="" decoding="async">
+        <img class="doodle" data-doodle="motiongraphic" src="/assets/icons/motiongraphic.svg" width="200" height="200" alt="" decoding="async">
+    </div>
     <footer>
         <div class="contact">
             <h6 class="body-2"><a href="mailto:phuongdhuynh20@gmail.com">email</a></h6>

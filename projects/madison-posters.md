@@ -1,7 +1,7 @@
 ---
 permalink: /projects/madison-posters/
 layout: project-layout.html
-title: yellowstone adventure marathon series
+title: yellowstone adventure series
 year: 2026
 status: production
 type: graphic design
