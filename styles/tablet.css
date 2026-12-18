@@ -1,3 +1,4 @@
+/* tablets (768px to 1024px) */
 @media (min-width: 768px) and (max-width: 1024px) {
     .info-container .text-wrapper {
         max-width: 45vw;
@@ -14,9 +15,9 @@
     .receipt {
         width: 100%;
     }
+
     .project-rightbar {
-    scroll-behavior: smooth;
-    max-width: 100%;
+        max-width: 100%;
     }
 
     .vault-panel {

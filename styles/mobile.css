@@ -1,4 +1,5 @@
-@media (max-width: 767px){
+/* phones (up to 767px) */
+@media (max-width: 767px) {
     main {
         padding: 1.2rem;
         min-height: 90vh;
@@ -6,16 +7,11 @@
 
     .display {
         font-size: 4.2rem;
-        font-weight: 500;
     }
 
     .heading-3 {
         font-size: 1.8rem;
         font-weight: 300;
-    }
-
-    .body {
-        font-size: 1.4rem;
     }
 
     .info-container {
@@ -31,18 +27,19 @@
     .image-wrapper .description-pic {
         width: 100%;
     }
-    
+
+    /*-----footer-----*/
+    footer {
+        padding: 0 1.2rem;
+        justify-content: center;
+    }
+
     footer .contact {
         display: none;
     }
 
     footer .copyright {
         padding: 0;
-    }
-    
-    footer {
-        padding: 0 1.2rem;
-        justify-content: center;
     }
 
     /*-----works-----*/
@@ -51,10 +48,6 @@
     }
 
     .works-container .works-card {
-        width: 100%;
-    }
-
-    .works-card .description-text {
         width: 100%;
     }
 
@@ -73,7 +66,6 @@
         font-size: 3.4rem;
     }
 
-    .receipt-colhead,
     .receipt-table .contact-row,
     .receipt-table .receipt-row-blank {
         grid-template-columns: 2.4rem minmax(0, 1fr) 8.4rem;
@@ -87,7 +79,8 @@
         font-size: 1.4rem;
         padding: 1rem 0.8rem;
     }
-    /*-----template-------*/
+
+    /*-----project pages-----*/
 
     .project-container {
         flex-direction: column;
@@ -110,8 +103,9 @@
         margin-bottom: 0; /* no gap to cancel on phones */
     }
 
-    .project-container .project-rightbar {
+    .project-rightbar {
         width: 100%;
+        max-width: 100%;
     }
 
     .spaced-in {
@@ -123,12 +117,7 @@
         padding: 12px 0;
     }
 
-    .project-rightbar {
-    width: 100vw;
-    scroll-behavior: smooth;
-    max-width: 100%;
-    }
-
+    /*-----vault-----*/
     .vault-panel {
         width: 100vw;
     }

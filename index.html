@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="/styles/tablet.css">
     <script defer src="/scripts/footer.js"></script>
     <script defer src="/scripts/page-transition.js"></script>
-    <script defer src="/scripts/floating.js"></script>
     <script defer src="/scripts/dissolve.js"></script>
     <script defer src="/scripts/draggable.js"></script>
     <script>
@@ -30,14 +29,13 @@
       }
     </script>
 
+    <!-- Vercel Web Analytics + Speed Insights (plain-HTML versions; an `import` can't run in a normal <script>) -->
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script>
-        import { injectSpeedInsights } from '@vercel/speed-insights';
-        injectSpeedInsights();
-    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
     <main>
@@ -61,34 +59,41 @@
                     <p class="body">With a working knowledge of HTML and CSS, 
                         I approach web design with both visual precision and technical context.</p>
                 </div>
-                <div class="skillset-container auto-layout-column">
-                    <h3 class="heading-3">what i do</h3>
+                <!-- receipt slip, same look as the contact page; no nested divs so the
+                     .text-wrapper hover dimming only hits the two blocks -->
+                <div class="skillset-container receipt">
+                    <hgroup class="receipt-head">
+                        <p class="receipt-kicker">itemized services</p>
+                        <h3 class="display">what i do</h3>
+                    </hgroup>
+                    <p class="skill-colhead" aria-hidden="true"><span>No.</span><span>service</span></p>
                     <ul class="skill-list">
                         <li class="skill-row" style="--order: 1">
-                            <p class="body">[ 1 ]</p>
+                            <span class="receipt-no">1</span>
                             <p class="body">web design</p>
                         </li>
                         <li class="skill-row" style="--order: 2">
-                            <p class="body">[ 2 ]</p>
+                            <span class="receipt-no">2</span>
                             <p class="body">graphic design</p>
                         </li>
                         <li class="skill-row" style="--order: 3">
-                            <p class="body">[ 3 ]</p>
+                            <span class="receipt-no">3</span>
                             <p class="body">ui design</p>
                         </li>
                         <li class="skill-row" style="--order: 4">
-                            <p class="body">[ 4 ]</p>
-                            <p class="body">ux resesarch</p>
+                            <span class="receipt-no">4</span>
+                            <p class="body">ux research</p>
                         </li>
                         <li class="skill-row" style="--order: 5">
-                            <p class="body">[ 5 ]</p>
+                            <span class="receipt-no">5</span>
                             <p class="body">branding</p>
                         </li>
                         <li class="skill-row" style="--order: 6">
-                            <p class="body">[ 6 ]</p>
+                            <span class="receipt-no">6</span>
                             <p class="body">motion graphic</p>
                         </li>
                     </ul>
+                    <p class="skill-total"><span>total</span><span>6 services</span></p>
                 </div>
             </div>
             <div class="image-wrapper">
