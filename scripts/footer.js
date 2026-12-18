@@ -1,3 +1,6 @@
+// Footer slides up when the mouse nears the bottom edge of the screen (mouse only).
+// Loaded on the pages that have a footer: index, works, vault, contact.
+
 const footer = document.querySelector('footer');
 const TRIGGER = 60; // px from the bottom edge that wakes the footer
 const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -13,14 +16,3 @@ if (footer) {
     footer.classList.remove('open');
   });
 }
-
-const clean = (p) => p.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-const here = clean(location.pathname);
-
-document.querySelectorAll('nav .nav-tab a').forEach((a) => {
-  const target = clean(new URL(a.href).pathname);
-  if (here === target || here.startsWith(target + '/')) {
-    a.closest('.nav-tab').classList.add('active');
-    a.setAttribute('aria-current', 'page');
-  }
-})

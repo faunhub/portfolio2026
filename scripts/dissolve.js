@@ -4,7 +4,6 @@
 // overlapping: each starts once the previous one is HANDOFF revealed.
 //
 // Used on:
-//   works page  - every .works-card .image-wrapper (waits for .thumbnail-default)
 //   index page  - .info-container .image-wrapper (waits for .description-pic)
 //   vault page  - .folder-button (waits for .folder-icon)
 //
@@ -12,7 +11,6 @@
 // override it with its own delay.
 
 const TARGETS = [
-  { wrapper: '.works-card .image-wrapper', img: '.thumbnail-default' },
   { wrapper: '.info-container .image-wrapper', img: '.description-pic' },
   { wrapper: '.vault-text .folder-button', img: '.folder-icon' },
 ];

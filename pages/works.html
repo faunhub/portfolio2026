@@ -17,18 +17,22 @@
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/mobile.css">
     <link rel="stylesheet" href="/styles/tablet.css">
+    <!-- Short Stack for the handwritten notes (index + works): only the letters they use, loaded without blocking the page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Short+Stack&display=swap&text=%20%2134abcdefghilmnoprstuvwy" media="print" onload="this.media='all'">
+    <script defer src="/scripts/nav.js"></script>
     <script defer src="/scripts/footer.js"></script>
     <script defer src="/scripts/page-transition.js"></script>
-    <script defer src="/scripts/dissolve.js"></script>
     <script defer src="/scripts/works-tilt.js"></script>
+    <script defer src="/scripts/works-deal.js"></script>
     <script>
-      // hide dissolve images until scripts/dissolve.js covers them (avoids a flash on first paint)
+      // hide the cards until scripts/works-deal.js stacks them up (avoids a flash on first paint)
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('dissolve-pending');
-        setTimeout(() => document.documentElement.classList.remove('dissolve-pending'), 3000); // safety net
+        document.documentElement.classList.add('deal-pending');
+        setTimeout(() => document.documentElement.classList.remove('deal-pending'), 3000); // safety net
       }
     </script>
-
 </head>
 <body>
     <main>
@@ -41,7 +45,14 @@
             </ul>
         </nav>
         <div class="works-container">
-            <a class="works-card" href="/projects/vita34/" style="--order: 1">
+            <a class="works-card" href="/projects/vita34/" aria-label="vita34 case study redesign" style="--order: 1">
+                <div class="hand-note" aria-hidden="true">
+                    <span class="hand-note-text">vita34 case study redesign</span>
+                    <svg class="hand-note-arrow" viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 C 3 14, 22 24, 16 40" />
+                        <path d="M9.5 33.5 L16 41 L23 35" />
+                    </svg>
+                </div>
                 <div class="image-wrapper">
                     <div class="polaroid-window">
                         <img fetchpriority="high" width="720" height="720" src="/assets/thumbnails-dither/vita-dithered.webp" alt="" class="thumbnail-default">
@@ -50,7 +61,14 @@
                 </div>
                 
             </a>
-            <a class="works-card" href="/projects/scroll/" style="--order: 2">
+            <a class="works-card" href="/projects/scroll/" aria-label="for you scroll feature" style="--order: 2">
+                <div class="hand-note" aria-hidden="true">
+                    <span class="hand-note-text">for you scroll feature</span>
+                    <svg class="hand-note-arrow" viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 C 3 14, 22 24, 16 40" />
+                        <path d="M9.5 33.5 L16 41 L23 35" />
+                    </svg>
+                </div>
                 <div class="image-wrapper">
                     <div class="polaroid-window">
                         <img decoding="async" width="720" height="720" src="/assets/thumbnails-dither/scroll-dithered.webp" alt="" class="thumbnail-default">
@@ -59,7 +77,14 @@
                 </div>
                 
             </a>
-            <a class="works-card" href="/projects/landing-pages/" style="--order: 3">
+            <a class="works-card" href="/projects/landing-pages/" aria-label="landing pages" style="--order: 3">
+                <div class="hand-note" aria-hidden="true">
+                    <span class="hand-note-text">landing pages</span>
+                    <svg class="hand-note-arrow" viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 C 3 14, 22 24, 16 40" />
+                        <path d="M9.5 33.5 L16 41 L23 35" />
+                    </svg>
+                </div>
                 <div class="image-wrapper">
                     <div class="polaroid-window">
                         <img decoding="async" width="720" height="720" src="/assets/thumbnails-dither/landingpages-dithered.webp" alt="" class="thumbnail-default">
@@ -68,7 +93,14 @@
                 </div>
                 
             </a>
-            <a class="works-card" href="/projects/madison-posters/" style="--order: 4">
+            <a class="works-card" href="/projects/madison-posters/" aria-label="yellowstone adventure series" style="--order: 4">
+                <div class="hand-note" aria-hidden="true">
+                    <span class="hand-note-text">yellowstone adventure series</span>
+                    <svg class="hand-note-arrow" viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 C 3 14, 22 24, 16 40" />
+                        <path d="M9.5 33.5 L16 41 L23 35" />
+                    </svg>
+                </div>
                 <div class="image-wrapper">
                     <div class="polaroid-window">
                         <img decoding="async" width="720" height="720" src="/assets/thumbnails-dither/MadisonPosters-dithered.webp" alt="" class="thumbnail-default">
@@ -77,7 +109,14 @@
                 </div>
               
             </a>
-            <a class="works-card" href="/projects/logistics-club/" style="--order: 5">
+            <a class="works-card" href="/projects/logistics-club/" aria-label="logistics club event material" style="--order: 5">
+                <div class="hand-note" aria-hidden="true">
+                    <span class="hand-note-text">logistics club event material</span>
+                    <svg class="hand-note-arrow" viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 C 3 14, 22 24, 16 40" />
+                        <path d="M9.5 33.5 L16 41 L23 35" />
+                    </svg>
+                </div>
                 <div class="image-wrapper">
                     <div class="polaroid-window">
                         <img decoding="async" width="720" height="720" src="/assets/thumbnails-dither/AveryDennison-dithered.webp" alt="" class="thumbnail-default">
