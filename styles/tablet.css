@@ -9,7 +9,7 @@
     }
 
     .contact-container {
-        align-self: stretch; /* full width at the bottom on tablets */
+        justify-self: stretch; /* full width on tablets */
     }
 
     .receipt {

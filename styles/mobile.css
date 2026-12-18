@@ -53,13 +53,12 @@
 
     /*------contact----*/
     .contact-container {
-        align-self: stretch; /* full width at the bottom on phones */
+        justify-self: stretch; /* full width on phones */
     }
 
-    /* at least 40px between the nav and the receipt; the receipt's margin-top: auto
-       still pushes it to the bottom when there's room to spare */
-    main:has(> .contact-container) {
-        gap: 4rem;
+    /* at least 40px between the nav and the receipt */
+    main:has(> .contact-container) > nav {
+        margin-bottom: 4rem;
     }
 
     .receipt {
