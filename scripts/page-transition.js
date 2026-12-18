@@ -13,7 +13,6 @@
     const link = e.target.closest(LINKS);
     if (!link || reduceMotion) return;
 
-    // let the browser handle new-tab clicks and anything off-site
     if (e.defaultPrevented || e.button !== 0) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (link.target && link.target !== '_self') return;
