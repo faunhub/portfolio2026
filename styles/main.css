@@ -309,14 +309,27 @@ footer .contact {
 }
 
 
+/*----------------------------CENTRED PAGES (works, contact)-----------------*/
+/* centre the content in the viewport: equal rows above and below,
+   with the nav sitting at the top of the first one */
+main:has(> .works-container),
+main:has(> .contact-container) {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr); /* lets the works row scroll sideways instead of widening the page */
+}
+
+main:has(> .works-container) > nav,
+main:has(> .contact-container) > nav {
+    align-self: start;
+}
+
 /*----------------------------CONTACT----------------------------------------*/
 /* laid out like an old-school paper receipt / ledger slip */
 .contact-container {
     display: flex;
     flex-direction: column;
-    /* sit in the lower right corner of the page */
-    margin-top: auto;
-    align-self: flex-end;
+    justify-self: center; /* centred across; the page grid centres it top to bottom */
 }
 
 .receipt {
@@ -739,17 +752,6 @@ footer .contact {
     display: none; /* hide the scrollbar (Safari, Chrome) */
 }
 
-/* works page: centre the card row in the viewport. Equal rows above and below,
-   with the nav sitting at the top of the first one */
-main:has(> .works-container) {
-    display: grid;
-    grid-template-rows: 1fr auto 1fr;
-    grid-template-columns: minmax(0, 1fr); /* lets the row scroll sideways instead of widening the page */
-}
-
-main:has(> .works-container) > nav {
-    align-self: start;
-}
 
 .works-container .works-card {
     flex-shrink: 0;
