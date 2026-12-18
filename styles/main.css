@@ -481,8 +481,8 @@ main:has(> .contact-container) > nav {
     align-items: stretch;
     min-height: 4.4rem;
     border-bottom: 1px solid var(--ink);
-    opacity: 0;
-    animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    /* "backwards": no replay after hover (see .skillset-container .skill-row) */
+    animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: calc(var(--order) * 120ms); /* order set by --order in the HTML */
 }
 
@@ -530,13 +530,11 @@ main:has(> .contact-container) > nav {
 
 /* hovering one contact row dims the others */
 .contact-list:hover .contact-row {
-    animation: none;
     opacity: 0.3;
     transition: opacity 0.3s ease-in-out;
 }
 
 .contact-list .contact-row:hover {
-    animation: none;
     opacity: 1;
     background-color: #FAF104;
     cursor: var(--cursor-highlighter);
@@ -556,7 +554,7 @@ main:has(> .contact-container) > nav {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; /* see .skill-row: no replay after hover */
 }
 
 @keyframes fadeSlideUp {
@@ -636,12 +634,14 @@ main:has(> .contact-container) > nav {
     margin: 0;
 }
 
-/* rows stagger in on load (order set by --order in index.html) */
+/* rows stagger in on load (order set by --order in index.html).
+   "backwards" holds the hidden start state during the delay, then lets go once
+   the animation ends, so the hover dimming below can change opacity without
+   switching the animation off (which would replay it when the mouse leaves) */
 .skillset-container .skill-row {
     min-height: 3.6rem;
     border-bottom: 1px solid var(--ink);
-    opacity: 0;
-    animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation: staggerIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: calc(var(--order) * 120ms);
 }
 
@@ -783,19 +783,16 @@ main:has(> .contact-container) > nav {
 
 /* hovering one block (about / what i do) dims the other; same for skill rows */
 .text-wrapper:hover div {
-    animation: none;
     opacity: 0.3;
     cursor: var(--cursor-highlighter);
     transition: opacity 0.3s ease-in-out;
 }
 
 .text-wrapper div:hover {
-    animation: none;
     opacity: 1;
 }
 
 .skillset-container:hover .skill-row {
-    animation: none;
     opacity: 0.3;
     cursor: var(--cursor-highlighter);
     transition: opacity 0.3s ease-in-out;
