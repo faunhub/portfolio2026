@@ -12,6 +12,11 @@ html {
     min-height: 100vh;
 }
 
+/* drop the browser's default 8px body margin: with main at 100vh it made every page 16px too tall */
+body {
+    margin: 0;
+}
+
 /* page transition (scripts/page-transition.js adds .is-leaving before navigating):
    the nav slides up out of frame while everything else fades out,
    and on the next page the nav slides back down into place */
