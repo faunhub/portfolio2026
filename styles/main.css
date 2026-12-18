@@ -400,13 +400,6 @@ main:has(> .contact-container) > nav {
     border-bottom: 1.5px solid var(--ink);
 }
 
-.receipt-tagline {
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 1.6rem;
-    margin: 1rem 0 0;
-}
-
 /* address, date and fill-in lines */
 .receipt-meta {
     display: grid;
