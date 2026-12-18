@@ -783,64 +783,6 @@ main:has(> .contact-container) > nav {
     translate: 0 0;
 }
 
-/* skill doodles: a hand-drawn icon pops up at a random spot while its "what i do" row is
-   hovered (scripts/skill-doodles.js places them). Mouse only */
-.doodle-layer {
-    display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .doodle-layer {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 20; /* above the page, below the footer */
-        pointer-events: none;
-    }
-
-    .doodle {
-        position: absolute;
-        width: 12rem;
-        height: auto;
-        rotate: var(--tilt, 0deg);
-        opacity: 0;
-        scale: 0.6;
-        transition: opacity 0.2s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); /* slight overshoot */
-    }
-
-    .doodle.is-shown {
-        opacity: 1;
-        scale: 1;
-        animation: doodleBoil 0.36s steps(1) infinite; /* lines jitter like hand-drawn animation */
-    }
-}
-
-/* SVG filters (defined in index.html) that make the doodles look scratchy */
-.doodle-filters {
-    position: absolute;
-}
-
-.doodle {
-    filter: url(#scratchy-1);
-}
-
-@keyframes doodleBoil {
-    0%   { filter: url(#scratchy-1); }
-    33%  { filter: url(#scratchy-2); }
-    66%  { filter: url(#scratchy-3); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .doodle {
-        scale: 1;
-        transition: opacity 0.2s ease;
-    }
-
-    .doodle.is-shown {
-        animation: none; /* keep the scratchy look, without the jitter */
-    }
-}
-
 /* no shadow around the blank cover while the photo dissolves in */
 .info-container .image-wrapper.is-dissolving .description-pic {
     box-shadow: none;
