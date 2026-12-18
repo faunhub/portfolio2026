@@ -6,12 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ title }} | works</title>
 
-  <meta name="description" content="{{ description | default: 'Selected UI/UX, product design, and digital experiences by Phuong Huynh.' }}">
+  {% assign meta_desc = description | default: introduction | default: 'Selected UI/UX, product design, and digital experiences by Phuong Huynh.' | strip_html | truncate: 200 | escape -%}
+  {%- assign meta_image = og_image | default: '/assets/og/site.jpg' -%}
+  <meta name="description" content="{{ meta_desc }}">
 
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://portfolio2026-liard-ten.vercel.app{{ page.url }}">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description | default: 'Selected UI/UX, product design, and digital experiences by Phuong Huynh.' }}">
+  <meta property="og:url" content="https://phuongarchive.com{{ page.url | remove_last: '/' }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ meta_desc }}">
+  <meta property="og:site_name" content="phuong.archive">
+  <meta property="og:image" content="https://phuongarchive.com{{ meta_image }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ title | escape }}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title | escape }}">
+  <meta name="twitter:description" content="{{ meta_desc }}">
+  <meta name="twitter:image" content="https://phuongarchive.com{{ meta_image }}">
 
   <link rel="shortcut icon" href="/assets/icons/favicon.svg" type="image/x-icon">
   <link rel="stylesheet" href="/styles/main.css">

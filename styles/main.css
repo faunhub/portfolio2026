@@ -709,7 +709,7 @@ main:has(> .contact-container) > nav {
     box-shadow: 0 12px 24px 0 rgba(0, 0, 0, 0.25), 0 6px 24px 0 rgba(0, 0, 0, 0.08);
 }
 
-/* handwritten notes (Short Stack + curved arrow) that appear on hover:
+/* handwritten notes (Schoolbell + curved arrow) that appear on hover:
    "drag me around!" over the index photo, project titles over the works cards.
    Mouse only: there's no hover on touch screens */
 .hand-note {
@@ -746,8 +746,8 @@ main:has(> .contact-container) > nav {
 }
 
 .hand-note-text {
-    font-family: "Short Stack", "Comic Sans MS", cursive;
-    font-size: 1.8rem;
+    font-family: "Schoolbell", "Comic Sans MS", cursive;
+    font-size: 2rem;
     rotate: -6deg;
 }
 

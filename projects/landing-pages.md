@@ -7,6 +7,7 @@ status: production
 type: web design / ui design/ web motion
 role: ui designer
 introduction: "This is a collection of landing pages that I designed/ built."
+og_image: /assets/og/landing-pages.jpg
 ---
 
 <img decoding="async" width="1024" height="683" src="/assets/images/landing-pages/landingpagethumbnail.webp" alt="Landing page preview">
